@@ -1,0 +1,43 @@
+nodes:
+  - label: "Employee"
+    id_property: "user_ad"
+    properties: ["user_ad", "vn_fullname", "manager_user_ad"]
+  - label: "Position"
+    id_property: "position_id"
+    properties: ["position", "position_id"]
+  - label: "Department"
+    id_property: "dep_code"
+    properties: ["dep_code", "vn_depname"]
+  - label: "Division"
+    id_property: "division"
+    properties: ["division", "vn_divname"]
+  - label: "Branch"
+    id_property: "area"
+    properties: ["area", "branch_code"]
+
+edges:
+  - type: "HOLDS_POSITION"
+    from_label: "Employee"
+    from_id_col: "user_ad"
+    to_label: "Position"
+    to_id_col: "position_id"
+  - type: "WORKS_IN"
+    from_label: "Employee"
+    from_id_col: "user_ad"
+    to_label: "Department"
+    to_id_col: "dep_code"
+  - type: "BELONGS_TO"
+    from_label: "Department"
+    from_id_col: "dep_code"
+    to_label: "Division"
+    to_id_col: "division"
+  - type: "PART_OF"
+    from_label: "Division"
+    from_id_col: "division"
+    to_label: "Branch"
+    to_id_col: "area"
+  - type: "REPORTS_TO"
+    from_label: "Employee"
+    from_id_col: "user_ad"
+    to_label: "Employee"
+    to_id_col: "manager_user_ad"
